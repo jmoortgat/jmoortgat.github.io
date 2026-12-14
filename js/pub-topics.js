@@ -85,12 +85,12 @@
 
   function draw() {
     host.innerHTML = '';
-    var w = Math.min(host.clientWidth || 640, 860);
+    var w = Math.min(host.clientWidth || 640, 760);
     var name = function (k) { return (w < 500 && SHORT[k]) || labels[k]; };
     var narrow = w < 500;
-    var h = Math.round(w * (narrow ? 1.25 : 0.72));
+    var h = Math.round(narrow ? w * 0.95 : Math.min(w * 0.66, 400));
     var chart = venn.VennDiagram().width(w).height(h)
-      .orientation(narrow ? bestOrientation(h / w) : Math.PI / 2).padding(w < 500 ? 34 : 40)
+      .orientation(bestOrientation(h / w)).padding(narrow ? 22 : 26)
       .fontSize(w < 500 ? '12px' : '14px');
     var div = d3.select(host).datum(data).call(chart);
 
@@ -121,10 +121,57 @@
         (d.size === 1 ? ' paper' : ' papers');
     });
 
+    // Trim the empty margin around the circles and labels.
+    var svg = host.querySelector('svg');
+    function separateLabels() {
+      var labelsEls = Array.prototype.slice.call(svg.querySelectorAll('.venn-circle text'));
+      var boxes = labelsEls.map(function (el) {
+        var r = el.getBBox();
+        return { el: el, x: r.x, y: r.y, w: r.width, h: r.height, dy: 0 };
+      });
+      for (var pass = 0; pass < 20; pass++) {
+        var moved = false;
+        boxes.forEach(function (p, i) {
+          boxes.slice(i + 1).forEach(function (q) {
+            var ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) + 8; // 8px gap
+            var oy = Math.min(p.y + p.dy + p.h, q.y + q.dy + q.h) - Math.max(p.y + p.dy, q.y + q.dy);
+            if (ox <= 0 || oy <= 0) return;
+            var upper = p.y + p.dy <= q.y + q.dy ? p : q;
+            var lower = upper === p ? q : p;
+            upper.dy -= oy / 2 + 1;
+            lower.dy += oy / 2 + 1;
+            moved = true;
+          });
+        });
+        if (!moved) break;
+      }
+      boxes.forEach(function (b) { if (b.dy) b.el.setAttribute('transform', 'translate(0,' + b.dy + ')'); });
+      return boxes;
+    }
+    function crop() {
+      var shift = separateLabels();
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      Array.prototype.forEach.call(svg.querySelectorAll('.venn-circle path, .venn-circle text'), function (el) {
+        var r = el.getBBox();
+        if (!r.width) return;
+        var moved = shift.filter(function (b) { return b.el === el; })[0];
+        if (moved) r = { x: r.x, y: r.y + moved.dy, width: r.width, height: r.height };
+        x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
+        x1 = Math.max(x1, r.x + r.width); y1 = Math.max(y1, r.y + r.height);
+      });
+      if (x1 <= x0) return;
+      var vw = x1 - x0 + 8, vh = y1 - y0 + 8;
+      svg.setAttribute('viewBox', (x0 - 4) + ' ' + (y0 - 4) + ' ' + vw + ' ' + vh);
+      svg.setAttribute('width', Math.round(Math.min(vw, w)));
+      svg.setAttribute('height', Math.round(Math.min(vw, w) * vh / vw));
+    }
+    setTimeout(crop, 1100); // after venn.js has finished its transition
+
     function pick(d) {
       if (d.sets.length !== 1) return;
       var b = buttons.filter(function (x) { return x.dataset.filter === d.sets[0]; })[0];
-      if (b) { b.click(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      var list = document.getElementById('yearTabs');
+      if (b) { b.click(); if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     div.selectAll('g.venn-set')
       .on('click', pick)

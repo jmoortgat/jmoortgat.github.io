@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -50,10 +50,11 @@
           &nbsp;·&nbsp; PDF links point to open-access or author-shared copies.
         </p>
 
+        <div class="topic-overview">
         <!-- Topic overview (built by js/pub-topics.js) -->
         <figure class="topic-figure">
           <div id="topicVenn" class="topic-venn" aria-label="Diagram of publication topics and their overlaps"></div>
-          <figcaption>Papers per research area. Circle areas are proportional to the number of papers, and overlaps show papers that span several areas. Click a circle to list its papers.</figcaption>
+          <figcaption>Circle area shows the number of papers; overlaps are papers in several areas. Click a circle or a button.</figcaption>
         </figure>
 
         <!-- Filter bar -->
@@ -67,6 +68,7 @@
           <button class="filter-btn" data-filter="shale">Shale &amp; Porous Media</button>
           <button class="filter-btn" data-filter="hydrogen">Hydrogen</button>
           <button class="filter-btn" data-filter="astro">Astrophysics</button>
+        </div>
         </div>
 
         <!-- ── IN REVIEW ── -->
@@ -810,6 +812,6 @@
   <script src="https://cdn.jsdelivr.net/npm/venn.js@0.2.20/build/venn.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="js/patent-map.js?v=1"></script>
-  <script src="js/pub-topics.js?v=5"></script>
+  <script src="js/pub-topics.js?v=8"></script>
 </body>
 </html>
