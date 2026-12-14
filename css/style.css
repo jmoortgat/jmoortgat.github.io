@@ -882,3 +882,16 @@ footer a:hover { color: var(--accent); }
   font-weight: 600;
 }
 .filter-btn.active .filter-count { background: rgba(13, 17, 23, 0.25); color: #0d1117; }
+
+/* ── Publication year tabs ── */
+.year-tabs { display: flex; flex-wrap: wrap; gap: 0 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+.year-tabs:empty { display: none; }
+.year-tab { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); cursor: pointer; font: inherit; padding: 0.45rem 0.6rem; white-space: nowrap; }
+.year-tab:hover:not(:disabled) { color: var(--text); }
+.year-tab.active { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
+.year-tab:disabled { opacity: 0.35; cursor: default; }
+.year-count { font-size: 0.72rem; color: var(--muted); }
+.pub-item.year-hidden { display: none; }
+@media (max-width: 600px) {
+  .year-tabs { flex-wrap: nowrap; overflow-x: auto; }
+}
