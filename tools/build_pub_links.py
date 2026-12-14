@@ -61,6 +61,9 @@ EXTRA_PDF = {
         "https://openaccess.thecvf.com/content/WACV2026/papers/Chowdhury_From_Bands_to_Depth_Understanding_Bathymetry_Decisions_on_Sentinel-2_WACV_2026_paper.pdf",
         "https://arxiv.org/pdf/2601.12636"],
     1: ["https://arxiv.org/pdf/gr-qc/0503074"],
+    # CC BY 4.0 publisher PDFs hosted on this site (paths relative to the site root)
+    "10.1021/acs.iecr.6c05263": ["papers/moortgat2026_iecr_pr_vs_srk_ecpa.pdf"],
+    "10.1016/j.fuel.2026.142685": ["papers/moortgat2027_fuel_gas_brine_benchmark.pdf"],
 }
 
 
@@ -377,6 +380,11 @@ def main():
         # 3. any other copy that verifiably serves a PDF (arXiv, OSTI, ...)
         trusted = trusted_pdfs(doi) if doi else []
         for url in EXTRA_PDF.get(doi, []) + EXTRA_PDF.get(num, []) + trusted + (pdf_candidates(doi) if doi else []):
+            if not url.startswith("http"):
+                if os.path.isfile(os.path.join(ROOT, url)):
+                    pdf = url
+                    break
+                continue
             if url in trusted or (pdf_matches(url, md["title"]) and is_pdf(url)):
                 pdf = url
                 break

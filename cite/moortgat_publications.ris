@@ -1,11 +1,27 @@
 TY  - JOUR
 AU  - Moortgat, Joachim
+TI  - A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria
+JO  - Fuel
+PY  - 2027
+VL  - 433
+PB  - Elsevier BV
+DO  - 10.1016/j.fuel.2026.142685
+SP  - 142685
+UR  - https://doi.org/10.1016/j.fuel.2026.142685
+ER  - 
+
+TY  - JOUR
+AU  - Moortgat, Joachim
 AU  - Firoozabadi, Abbas
 TI  - Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State
 JO  - Industrial & Engineering Chemistry Research
 PY  - 2026
+VL  - 65
+IS  - 48
 PB  - American Chemical Society (ACS)
 DO  - 10.1021/acs.iecr.6c05263
+SP  - 25497
+EP  - 25513
 UR  - https://doi.org/10.1021/acs.iecr.6c05263
 ER  - 
 
