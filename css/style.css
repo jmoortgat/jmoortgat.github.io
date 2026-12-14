@@ -895,3 +895,24 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 600px) {
   .year-tabs { flex-wrap: nowrap; overflow-x: auto; }
 }
+.patent-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.5rem; }
+.patent-links > span { color: var(--muted); }
+#patentsPanel .section-title.mt-3 { margin-top: 0; }
+
+/* ── Patent map and tables ── */
+.patent-map { margin: 0 0 1.5rem; }
+.patent-map svg { display: block; width: 100%; height: auto; }
+.patent-map .land { fill: #2b3440; stroke: #0d1117; stroke-width: 0.6; }
+.patent-map .land.issued { fill: #E69F00; }
+.patent-map .land.pending { fill: url(#pat-pending); }
+.patent-map .land.epo { fill: url(#pat-epo); }
+.patent-map figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.25rem; font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; }
+.patent-map .key { display: inline-block; width: 0.95rem; height: 0.95rem; vertical-align: -0.15rem; margin-right: 0.25rem; }
+.key-issued { background: #E69F00; }
+.key-pending { background: repeating-linear-gradient(45deg, #56B4E9 0 3px, #0f2a3d 3px 6px); }
+.key-epo { background: radial-gradient(#cfe8f7 1.3px, #2b3440 1.6px) 0 0 / 5px 5px; }
+#patentsPanel .patent-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.patent-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.75rem; }
+.patent-table th, .patent-table td { text-align: left; padding: 0.25rem 0.4rem 0.25rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.patent-table th { color: var(--muted); font-weight: 600; }
+.patent-table .st-issued td:nth-child(2) { font-weight: 700; }

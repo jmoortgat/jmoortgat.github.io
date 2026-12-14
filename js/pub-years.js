@@ -18,12 +18,13 @@ document.addEventListener('DOMContentLoaded', function () {
     .sort().reverse();
   var tabs = {};
   var current;
+  var patents = document.getElementById('patentsPanel');
 
-  years.concat('all').forEach(function (y) {
+  years.concat('all', patents ? 'patents' : []).forEach(function (y) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'year-tab';
-    b.innerHTML = (y === 'all' ? 'All years' : y) + ' <span class="year-count"></span>';
+    b.innerHTML = (y === 'all' ? 'All years' : y === 'patents' ? 'Patents' : y) + ' <span class="year-count"></span>';
     b.addEventListener('click', function () {
       show(y);
       history.replaceState(null, '', '#' + y);
@@ -43,8 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
       ul.hidden = empty;
       if (ul.previousElementSibling) ul.previousElementSibling.hidden = empty;
     });
+    if (patents) patents.hidden = year !== 'patents';
     Object.keys(tabs).forEach(function (y) {
-      var n = items.filter(function (li) {
+      var n = y === 'patents' ? patents.querySelectorAll('.patent-card').length : items.filter(function (li) {
         return (y === 'all' || li.dataset.year === y) && !li.classList.contains('filtered-out');
       }).length;
       tabs[y].querySelector('.year-count').textContent = n;
