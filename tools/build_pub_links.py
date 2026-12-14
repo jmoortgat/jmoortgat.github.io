@@ -122,7 +122,7 @@ def is_pdf(url):
 # ---------------------------------------------------------------- page parsing
 ITEM_RE = re.compile(
     r'(<li class="pub-item"[^>]*>\s*<span class="pub-num( review)?">(\d+)</span>\s*'
-    r'<div class="pub-content">\s*<cite>(.*?)</cite>)(\s*<div class="pub-meta">.*?</div>)?(\s*</div>\s*</li>)',
+    r'<div class="pub-content">\s*<cite>(.*?)</cite>(?:\s*<p class="pub-summary">.*?</p>)?)(\s*<div class="pub-meta">.*?</div>)?(\s*</div>\s*</li>)',
     re.S)
 
 

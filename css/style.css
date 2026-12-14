@@ -928,3 +928,5 @@ footer a:hover { color: var(--accent); }
   .topic-overview { grid-template-columns: minmax(0, 1fr); }
   .topic-overview .filter-bar { flex-direction: row; flex-wrap: wrap; }
 }
+.pub-summary { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin: 0.35rem 0 0.15rem; max-width: 75ch; }
+.pub-summary-label { font-weight: 700; color: var(--text); }
