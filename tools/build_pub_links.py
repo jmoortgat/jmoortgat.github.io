@@ -36,6 +36,15 @@ EXTRA_DOI = {17: "10.1073/pnas.1205338109"}
 
 # Papers whose best record is not a Crossref DOI: full metadata given here.
 MANUAL = {
+    # Not yet in Crossref on 2026-12-31 (online first). Delete this entry once Crossref
+    # has the record, so that volume and pages are filled in automatically.
+    "10.1021/acs.energyfuels.6c05343": {
+        "type": "journal-article",
+        "authors": [("Moortgat", "Joachim"), ("Firoozabadi", "Abbas")],
+        "title": "Explicit Ion-Hydration Physics in an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State",
+        "container": "Energy & Fuels",
+        "year": "2026", "publisher": "American Chemical Society",
+    },
     "10.48550/arXiv.2601.12636": {
         "type": "proceedings-article",
         "authors": [("Chowdhury", "Satyaki Roy"), ("Radhakrishnan", "Aswathnarayan"),
@@ -64,6 +73,7 @@ EXTRA_PDF = {
     # CC BY 4.0 publisher PDFs hosted on this site (paths relative to the site root)
     "10.1021/acs.iecr.6c05263": ["papers/moortgat2026_iecr_pr_vs_srk_ecpa.pdf"],
     "10.1016/j.fuel.2026.142685": ["papers/moortgat2027_fuel_gas_brine_benchmark.pdf"],
+    "10.1021/acs.energyfuels.6c05343": ["papers/moortgat2026_energyfuels_ion_hydration_ecpa.pdf"],
 }
 
 
